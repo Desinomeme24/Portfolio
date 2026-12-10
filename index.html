@@ -8,7 +8,7 @@
       content="The portfolio of DesiBuilds, a dynamic web developer building practical digital experiences."
     />
     <meta name="theme-color" content="#0c1220" />
-    <title>DesiBuilds | Full Stack Developer</title>
+    <title>DesiBuilds | Dynamic Web Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -24,7 +24,7 @@
     <div class="intro-overlay" aria-hidden="true">
       <div class="intro-lockup">
         <div class="intro-wordmark"><span>DESI</span><i></i></div>
-        <p>FULL STACK DEVELOPER</p>
+        <p>DYNAMIC WEB DEVELOPER</p>
       </div>
     </div>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         >
           <a href="#work">Work</a>
           <a href="#about">About</a>
-          <a href="#experience">Experience</a>
+          <a href="#professional-skills">Skills</a>
           <a href="#contact">Contact</a>
           <button
             class="theme-toggle"
@@ -100,7 +100,7 @@
               <span class="hero-title-filled">MY</span>
               <span class="hero-title-outline">PORTFOLIO</span>
             </h1>
-            <p class="hero-role">FULL STACK DEVELOPER</p>
+            <p class="hero-role">DYNAMIC WEB DEVELOPER</p>
             <p class="hero-intro">
               Hi, I’m Matt—also known as <strong>DesiBuilds</strong>. I build
               practical web experiences that turn real-world needs into useful
@@ -155,56 +155,80 @@
         <div class="container">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">
-                Selected work <span class="eyebrow-line"></span>
-              </p>
               <h2>
-                Built to make<br /><span class="heading-accent"
-                  >a difference.</span
+                VISIT MY<br /><span class="heading-accent"
+                  >GITHUB PROJECTS!.</span
                 >
               </h2>
             </div>
+            <div
+              class="project-controls"
+              role="group"
+              aria-label="Project navigation"
+            >
+              <button
+                class="project-nav-button"
+                type="button"
+                data-project-previous
+                aria-label="Previous project"
+                disabled
+              >
+                <span aria-hidden="true">&lt;&lt;</span>
+              </button>
+              <button
+                class="project-nav-button"
+                type="button"
+                data-project-next
+                aria-label="Next project"
+                disabled
+              >
+                <span aria-hidden="true">&gt;&gt;</span>
+              </button>
+            </div>
           </div>
 
-          <article class="project-card">
-            <div class="project-visual">
-              <img
-                class="project-screenshot"
-                src="assets/nexgen-enterprises-preview.png"
-                alt="NexGen Enterprises homepage with a financial analytics chart and an overview of its business platform."
-                width="623"
-                height="280"
-              />
-              <div class="visual-caption">
-                <span class="caption-dot"></span> Small business, clearer
-                numbers
+          <div class="project-gallery" aria-live="polite">
+            <article class="project-card">
+              <div class="project-visual">
+                <img
+                  class="project-screenshot"
+                  src="assets/nexgen-enterprises-preview.png"
+                  alt="NexGen Enterprises homepage with a financial analytics chart and an overview of its business platform."
+                  width="623"
+                  height="280"
+                />
+                <div class="visual-caption">
+                  <span class="caption-dot"></span> Small business, clearer
+                  numbers
+                </div>
               </div>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>CAPSTONE PROJECT</span><span>01 / 01</span>
+              <div class="project-info">
+                <div class="project-meta">
+                  <span>CAPSTONE PROJECT</span>
+                  <span class="project-counter">01 / 01</span>
+                </div>
+                <h3>NexGen Enterprises</h3>
+                <p>
+                  A team capstone project designed around the day-to-day needs
+                  of small enterprises in San Andres, Cainta, Rizal. It brings
+                  inventory, sales recording, and analytics together, with
+                  business permit and taxation monitoring needs in mind.
+                </p>
+                <div class="project-tags">
+                  <span>PHP</span><span>JavaScript</span><span>CSS</span
+                  ><span>SQL</span>
+                </div>
+                <a
+                  class="button button-primary project-link"
+                  href="https://github.com/Desinomeme24/NexGen-Enterprises"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View project on GitHub <span aria-hidden="true">↗</span>
+                </a>
               </div>
-              <h3>NexGen Enterprises</h3>
-              <p>
-                A team capstone project designed around the day-to-day needs of
-                small enterprises in San Andres, Cainta, Rizal. It brings
-                inventory, sales recording, and analytics together, with
-                business permit and taxation monitoring needs in mind.
-              </p>
-              <div class="project-tags">
-                <span>PHP</span><span>JavaScript</span><span>CSS</span
-                ><span>SQL</span>
-              </div>
-              <a
-                class="project-link"
-                href="https://github.com/Desinomeme24/NexGen-Enterprises"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View project on GitHub <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -231,7 +255,7 @@
                     height="424"
                     loading="lazy"
                     decoding="async"
-                  >
+                  />
                   <figcaption class="profile-badge">
                     aka <strong>DesiBuilds</strong>
                   </figcaption>
@@ -245,7 +269,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>HTML</span>
                   </li>
                   <li class="tech-item">
@@ -256,7 +280,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>CSS</span>
                   </li>
                   <li class="tech-item">
@@ -267,7 +291,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>JavaScript</span>
                   </li>
                   <li class="tech-item">
@@ -278,7 +302,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>React</span>
                   </li>
                   <li class="tech-item">
@@ -289,7 +313,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>PHP</span>
                   </li>
                   <li class="tech-item">
@@ -300,7 +324,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>MySQL</span>
                   </li>
                   <li class="tech-item">
@@ -311,7 +335,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>Docker</span>
                   </li>
                   <li class="tech-item">
@@ -322,7 +346,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>Git</span>
                   </li>
                   <li class="tech-item">
@@ -334,7 +358,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>GitHub</span>
                   </li>
                   <li class="tech-item">
@@ -345,7 +369,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>Python</span>
                   </li>
                   <li class="tech-item">
@@ -356,7 +380,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>Node.js</span>
                   </li>
                   <li class="tech-item">
@@ -367,7 +391,7 @@
                       height="36"
                       loading="lazy"
                       decoding="async"
-                    >
+                    />
                     <span>ESLint</span>
                   </li>
                 </ul>
@@ -379,51 +403,29 @@
               I care about building technology that feels approachable and
               genuinely helps the people using it.
             </p>
+            <section
+              class="professional-skills"
+              id="professional-skills"
+              aria-labelledby="professional-skills-title"
+            >
+              <h3 id="professional-skills-title">Professional strengths</h3>
+              <ul>
+                <li>Clear communication and active listening</li>
+                <li>Empathy, patience, and customer focus</li>
+                <li>Problem-solving and conflict resolution</li>
+                <li>Adaptability and resilience under pressure</li>
+                <li>Time management and effective multitasking</li>
+                <li>Accuracy, attention to detail, and documentation</li>
+                <li>Teamwork, collaboration, and reliability</li>
+                <li>Professionalism, discretion, and confidentiality</li>
+              </ul>
+            </section>
             <p>
-              My background combines web development with experience in a
-              fast-paced BPO environment supporting a major New York health
-              insurance provider. Handling multiple calls, documenting
-              information, and taking on daily tasks taught me to listen
-              carefully, communicate clearly, and stay organized.
-            </p>
-            <p>
-              I bring that same care to development: understanding the need,
-              paying attention to the details, and creating practical solutions
-              in development.
+              I bring that same care to development: understanding people’s
+              needs, paying attention to details, and creating practical
+              solutions for the web.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section class="experience-section section-shell" id="experience">
-        <div class="container experience-grid">
-          <div>
-            <p class="eyebrow">
-              Beyond the code <span class="eyebrow-line"></span>
-            </p>
-            <h2>
-              Experience that<br /><span class="heading-accent"
-                >keeps me grounded.</span
-              >
-            </h2>
-          </div>
-          <article class="experience-card">
-            <div class="experience-mark" aria-hidden="true">+</div>
-            <div>
-              <p class="experience-kicker">CUSTOMER SUPPORT · BPO</p>
-              <h3>Health insurance support</h3>
-              <p>
-                Former BPO professional supporting a major New York health
-                insurance provider. Managed multiple calls each day, documented
-                information accurately, and handled additional tasks as
-                assigned.
-              </p>
-              <div class="experience-strengths">
-                <span>Communication</span><span>Documentation</span
-                ><span>Adaptability</span>
-              </div>
-            </div>
-          </article>
         </div>
       </section>
 
