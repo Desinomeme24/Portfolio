@@ -1,24 +1,32 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
       content="The portfolio of DesiBuilds, a dynamic web developer building practical digital experiences."
-    >
-    <meta name="theme-color" content="#0c1220">
-    <title>DesiBuilds | Dynamic Web Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    />
+    <meta name="theme-color" content="#0c1220" />
+    <title>DesiBuilds | Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
-    >
-    <link rel="stylesheet" href="styles.css">
+    />
+    <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
+    <canvas class="cursor-trail" aria-hidden="true"></canvas>
+    <div class="intro-overlay" aria-hidden="true">
+      <div class="intro-lockup">
+        <div class="intro-wordmark"><span>DESI</span><i></i></div>
+        <p>FULL STACK DEVELOPER</p>
+      </div>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -26,6 +34,14 @@
         <a class="brand" href="#home" aria-label="DesiBuilds home">
           DesiBuilds<span class="brand-dot">.</span>
         </a>
+        <div
+          class="timezone-clock"
+          aria-label="Current time in the Philippines"
+        >
+          <time class="timezone-time"></time>
+          <span class="timezone-date"></span>
+          <span class="timezone-location">PH · GMT+8</span>
+        </div>
         <button
           class="menu-toggle"
           type="button"
@@ -36,7 +52,11 @@
           <span></span>
           <span></span>
         </button>
-        <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <nav
+          class="site-nav"
+          id="primary-navigation"
+          aria-label="Main navigation"
+        >
           <a href="#work">Work</a>
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
@@ -47,12 +67,24 @@
             aria-pressed="false"
             aria-label="Switch to light theme"
           >
-            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <svg
+              class="theme-icon theme-icon-sun"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
               <circle cx="12" cy="12" r="3.5"></circle>
-              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              ></path>
             </svg>
-            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+            <svg
+              class="theme-icon theme-icon-moon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"
+              ></path>
             </svg>
             <span class="theme-label">Light mode</span>
           </button>
@@ -64,11 +96,11 @@
       <section class="hero section-shell" id="home">
         <div class="container hero-layout">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="status-dot"></span> Portfolio / 2026</p>
             <h1 class="hero-title">
-              <span class="hero-title-filled">Dynamic Web</span>
-              <span class="hero-title-outline">Developer</span>
+              <span class="hero-title-filled">MY</span>
+              <span class="hero-title-outline">PORTFOLIO</span>
             </h1>
+            <p class="hero-role">FULL STACK DEVELOPER</p>
             <p class="hero-intro">
               Hi, I’m Matt—also known as <strong>DesiBuilds</strong>. I build
               practical web experiences that turn real-world needs into useful
@@ -79,19 +111,30 @@
                 View selected work
                 <span aria-hidden="true">↘</span>
               </a>
-              <a class="text-link" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#contact"
+                >Let’s connect <span aria-hidden="true">↗</span></a
+              >
             </div>
             <div class="hero-stack">
               <span class="stack-label">BUILDING WITH</span>
-              <div class="stack-list" aria-label="PHP, JavaScript, CSS, and SQL">
-                <span>PHP</span><span>JavaScript</span><span>CSS</span><span>SQL</span>
+              <div
+                class="stack-list"
+                aria-label="PHP, JavaScript, CSS, and SQL"
+              >
+                <span>PHP</span><span>JavaScript</span><span>CSS</span
+                ><span>SQL</span>
               </div>
             </div>
           </div>
 
-          <div class="hero-code-panel" aria-label="Developer profile code illustration">
+          <div
+            class="hero-code-panel"
+            aria-label="Developer profile code illustration"
+          >
             <div class="hero-code-top">
-              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window-dots" aria-hidden="true"
+                ><i></i><i></i><i></i
+              ></span>
               <span>DESIBUILDS / ABOUT.ME</span>
             </div>
             <pre><code><span>const</span> developer = {
@@ -112,52 +155,45 @@
         <div class="container">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Selected work <span class="eyebrow-line"></span></p>
-              <h2>Built to make<br><span class="heading-accent">a difference.</span></h2>
+              <p class="eyebrow">
+                Selected work <span class="eyebrow-line"></span>
+              </p>
+              <h2>
+                Built to make<br /><span class="heading-accent"
+                  >a difference.</span
+                >
+              </h2>
             </div>
-            <p class="section-aside">A capstone project inspired by the needs of local small businesses.</p>
           </div>
 
           <article class="project-card">
-            <div class="project-visual" aria-hidden="true">
-              <div class="dashboard-window">
-                <div class="dashboard-topbar">
-                  <span class="window-dots"><i></i><i></i><i></i></span>
-                  <span>NEXGEN / OVERVIEW</span>
-                  <span class="dashboard-avatar">N</span>
-                </div>
-                <div class="dashboard-content">
-                  <div class="dashboard-title">
-                    <span>Business overview</span>
-                    <span class="dashboard-period">This month⌄</span>
-                  </div>
-                  <div class="metric-row">
-                    <div class="metric-box"><span>Inventory</span><b>Manage items</b><i>Product records</i></div>
-                    <div class="metric-box"><span>Sales</span><b>Record orders</b><i>Transaction history</i></div>
-                    <div class="metric-box"><span>Analytics</span><b>Review trends</b><i>Business insights</i></div>
-                  </div>
-                  <div class="chart-panel">
-                    <div class="chart-label"><span>Business activity</span><span>Overview</span></div>
-                    <div class="chart-bars">
-                      <i></i><i></i><i></i><i></i><i></i><i class="bar-highlight"></i><i></i><i></i>
-                    </div>
-                    <div class="chart-months"><span>Stock</span><span>Sales</span><span>Trends</span><span>Stock</span><span>Sales</span><span>Trends</span></div>
-                  </div>
-                </div>
+            <div class="project-visual">
+              <img
+                class="project-screenshot"
+                src="assets/nexgen-enterprises-preview.png"
+                alt="NexGen Enterprises homepage with a financial analytics chart and an overview of its business platform."
+                width="623"
+                height="280"
+              />
+              <div class="visual-caption">
+                <span class="caption-dot"></span> Small business, clearer
+                numbers
               </div>
-              <div class="visual-caption"><span class="caption-dot"></span> Small business, clearer numbers</div>
             </div>
             <div class="project-info">
-              <div class="project-meta"><span>CAPSTONE PROJECT</span><span>01 / 01</span></div>
+              <div class="project-meta">
+                <span>CAPSTONE PROJECT</span><span>01 / 01</span>
+              </div>
               <h3>NexGen Enterprises</h3>
               <p>
                 A team capstone project designed around the day-to-day needs of
                 small enterprises in San Andres, Cainta, Rizal. It brings
-                inventory, sales recording, and analytics together, with business
-                permit and taxation monitoring needs in mind.
+                inventory, sales recording, and analytics together, with
+                business permit and taxation monitoring needs in mind.
               </p>
               <div class="project-tags">
-                <span>PHP</span><span>JavaScript</span><span>CSS</span><span>SQL</span>
+                <span>PHP</span><span>JavaScript</span><span>CSS</span
+                ><span>SQL</span>
               </div>
               <a
                 class="project-link"
@@ -175,9 +211,168 @@
       <section class="about-section section-shell" id="about">
         <div class="container about-grid">
           <div class="about-heading">
-            <p class="eyebrow">A little about me <span class="eyebrow-line"></span></p>
-            <h2>People-first.<br><span class="heading-accent">Problem-focused.</span></h2>
-            <div class="about-monogram" aria-hidden="true"><span>D</span><span>B</span></div>
+            <p class="eyebrow">
+              A little about me <span class="eyebrow-line"></span>
+            </p>
+            <h2>
+              People-first.<br /><span class="heading-accent"
+                >Problem-focused.</span
+              >
+            </h2>
+            <div class="skills-block">
+              <h3 class="tech-stack-title">Tech Stack</h3>
+              <div class="tech-stack-layout">
+                <figure class="profile-card">
+                  <img
+                    class="profile-photo"
+                    src="assets/matt-formal.jpg"
+                    alt="Matt wearing a black suit and green tie."
+                    width="480"
+                    height="424"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <figcaption class="profile-badge">
+                    aka <strong>DesiBuilds</strong>
+                  </figcaption>
+                </figure>
+                <ul class="tech-grid" aria-label="Technologies I have learned">
+                  <li class="tech-item">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>HTML</span>
+                  </li>
+                  <li class="tech-item">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>CSS</span>
+                  </li>
+                  <li class="tech-item">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>JavaScript</span>
+                  </li>
+                  <li class="tech-item">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/react/react-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>React</span>
+                  </li>
+                  <li class="tech-item">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>PHP</span>
+                  </li>
+                  <li class="tech-item">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/mysql/mysql-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>MySQL</span>
+                  </li>
+                  <li class="tech-item">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/docker/docker-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>Docker</span>
+                  </li>
+                  <li class="tech-item">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/git/git-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>Git</span>
+                  </li>
+                  <li class="tech-item">
+                    <img
+                      class="tech-logo-github"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/github/github-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>GitHub</span>
+                  </li>
+                  <li class="tech-item">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>Python</span>
+                  </li>
+                  <li class="tech-item">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nodejs/nodejs-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>Node.js</span>
+                  </li>
+                  <li class="tech-item">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/eslint/eslint-original.svg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>ESLint</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
           <div class="about-copy">
             <p class="about-lead">
@@ -194,17 +389,8 @@
             <p>
               I bring that same care to development: understanding the need,
               paying attention to the details, and creating practical solutions
-              with PHP, JavaScript, CSS, and SQL.
+              in development.
             </p>
-            <div class="skills-block">
-              <p class="skills-label">Tools in my toolkit</p>
-              <div class="skill-chips">
-                <span><i>01</i> PHP</span>
-                <span><i>02</i> JavaScript</span>
-                <span><i>03</i> CSS</span>
-                <span><i>04</i> SQL</span>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -212,8 +398,14 @@
       <section class="experience-section section-shell" id="experience">
         <div class="container experience-grid">
           <div>
-            <p class="eyebrow">Beyond the code <span class="eyebrow-line"></span></p>
-            <h2>Experience that<br><span class="heading-accent">keeps me grounded.</span></h2>
+            <p class="eyebrow">
+              Beyond the code <span class="eyebrow-line"></span>
+            </p>
+            <h2>
+              Experience that<br /><span class="heading-accent"
+                >keeps me grounded.</span
+              >
+            </h2>
           </div>
           <article class="experience-card">
             <div class="experience-mark" aria-hidden="true">+</div>
@@ -223,10 +415,12 @@
               <p>
                 Former BPO professional supporting a major New York health
                 insurance provider. Managed multiple calls each day, documented
-                information accurately, and handled additional tasks as assigned.
+                information accurately, and handled additional tasks as
+                assigned.
               </p>
               <div class="experience-strengths">
-                <span>Communication</span><span>Documentation</span><span>Adaptability</span>
+                <span>Communication</span><span>Documentation</span
+                ><span>Adaptability</span>
               </div>
             </div>
           </article>
@@ -237,17 +431,26 @@
         <div class="container contact-card">
           <div class="contact-decoration" aria-hidden="true">✳</div>
           <p class="eyebrow">Have a project in mind?</p>
-          <h2>Let’s make something<br><span>meaningful.</span></h2>
+          <h2>Let’s make something<br /><span>meaningful.</span></h2>
           <p class="contact-copy">
             I’m open to opportunities, collaborations, and conversations about
             building useful things for the web.
           </p>
-          <a class="button button-primary contact-button" href="mailto:mattraileyvaldevia@gmail.com">
+          <a
+            class="button button-primary contact-button"
+            href="mailto:mattraileyvaldevia@gmail.com"
+          >
             Say hello <span aria-hidden="true">↗</span>
           </a>
           <div class="contact-links">
-            <a href="mailto:mattraileyvaldevia@gmail.com">mattraileyvaldevia@gmail.com</a>
-            <a href="https://github.com/Desinomeme24" target="_blank" rel="noopener noreferrer">
+            <a href="mailto:mattraileyvaldevia@gmail.com"
+              >mattraileyvaldevia@gmail.com</a
+            >
+            <a
+              href="https://github.com/Desinomeme24"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               GitHub <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -257,7 +460,9 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <a class="brand footer-brand" href="#home">DesiBuilds<span class="brand-dot">.</span></a>
+        <a class="brand footer-brand" href="#home"
+          >DesiBuilds<span class="brand-dot">.</span></a
+        >
         <p>Designed with intention. Built for the web.</p>
         <span>© <span id="current-year">2026</span> DesiBuilds</span>
       </div>
