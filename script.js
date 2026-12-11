@@ -1,3 +1,5 @@
+import { animate, stagger } from "motion";
+
 const themeToggle = document.querySelector(".theme-toggle");
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
@@ -31,19 +33,179 @@ if (clockTime && clockDate) {
   window.setInterval(updateClock, 1000);
 }
 
+const stackBoxes = Array.from(
+  document.querySelectorAll(".hero-stack .stack-box"),
+);
+
+const animateStackBoxes = () => {
+  if (
+    stackBoxes.length &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    animate(
+      stackBoxes,
+      {
+        opacity: [0, 1],
+        y: [-3, 0],
+        rotateY: [0, 360],
+        scale: [0.6, 1],
+      },
+      {
+        delay: stagger(0.08),
+        type: "spring",
+        visualDuration: 0.7,
+        bounce: 0.3,
+      },
+    );
+  }
+};
+
+const observeStackBoxes = () => {
+  const stack = document.querySelector(".hero-stack");
+
+  if (
+    !stackBoxes.length ||
+    !stack ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    animateStackBoxes();
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        animateStackBoxes();
+      }
+    },
+    { threshold: 0.5 },
+  );
+  observer.observe(stack);
+};
+
 if (introOverlay) {
   introOverlay.addEventListener("animationend", (event) => {
     if (event.animationName === "intro-dismiss") {
       introOverlay.remove();
+      observeStackBoxes();
     }
   });
+} else {
+  observeStackBoxes();
 }
 
 const projectGallery = document.querySelector(".project-gallery");
+const projectCurtain = document.querySelector(".project-curtain");
+const curtainTrigger = document.querySelector(".curtain-trigger");
+const curtainCloseButton = document.querySelector(".curtain-close");
 const previousProjectButton = document.querySelector(
   "[data-project-previous]",
 );
 const nextProjectButton = document.querySelector("[data-project-next]");
+
+if (
+  projectGallery &&
+  projectCurtain &&
+  curtainTrigger &&
+  curtainCloseButton
+) {
+  const curtainPanels = Array.from(
+    projectCurtain.querySelectorAll(".curtain-panel"),
+  );
+  let isAnimating = false;
+  let transitionTimeout = 0;
+
+  projectCurtain.hidden = false;
+  projectGallery.inert = true;
+  projectGallery.setAttribute("aria-hidden", "true");
+
+  const afterCurtainTransition = (onComplete) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onComplete();
+      return;
+    }
+
+    isAnimating = true;
+    let completedPanels = 0;
+    let hasCompleted = false;
+
+    const finish = () => {
+      if (hasCompleted) {
+        return;
+      }
+
+      hasCompleted = true;
+      isAnimating = false;
+      window.clearTimeout(transitionTimeout);
+      curtainPanels.forEach((panel) => {
+        panel.removeEventListener("transitionend", onPanelTransitionEnd);
+      });
+      onComplete();
+    };
+
+    const onPanelTransitionEnd = (event) => {
+      if (event.propertyName !== "transform") {
+        return;
+      }
+
+      completedPanels += 1;
+      if (completedPanels === curtainPanels.length) {
+        finish();
+      }
+    };
+
+    curtainPanels.forEach((panel) => {
+      panel.addEventListener("transitionend", onPanelTransitionEnd);
+    });
+    transitionTimeout = window.setTimeout(finish, 1300);
+  };
+
+  curtainTrigger.addEventListener("click", () => {
+    if (isAnimating) {
+      return;
+    }
+
+    const shouldMoveFocus = document.activeElement === curtainTrigger;
+    curtainTrigger.setAttribute("aria-expanded", "true");
+    curtainTrigger.disabled = true;
+    projectGallery.inert = false;
+    projectGallery.removeAttribute("aria-hidden");
+    projectCurtain.classList.add("is-open");
+    afterCurtainTransition(() => {
+      projectCurtain.hidden = true;
+      curtainCloseButton.hidden = false;
+
+      if (shouldMoveFocus) {
+        projectGallery
+          .querySelector(".project-card:not([hidden]) .project-link")
+          ?.focus();
+      }
+    });
+  });
+
+  curtainCloseButton.addEventListener("click", () => {
+    if (isAnimating) {
+      return;
+    }
+
+    curtainCloseButton.hidden = true;
+    projectCurtain.hidden = false;
+    projectGallery.inert = true;
+    projectGallery.setAttribute("aria-hidden", "true");
+    curtainTrigger.setAttribute("aria-expanded", "false");
+    curtainTrigger.disabled = false;
+    projectCurtain.classList.remove("is-open");
+    curtainTrigger.focus();
+
+    afterCurtainTransition(() => {
+      curtainTrigger.focus();
+    });
+  });
+}
 
 if (projectGallery && previousProjectButton && nextProjectButton) {
   let activeProjectIndex = 0;
@@ -92,6 +254,194 @@ if (projectGallery && previousProjectButton && nextProjectButton) {
   new MutationObserver(updateProjectCarousel).observe(projectGallery, {
     childList: true,
   });
+}
+
+const profilePhotoFrame = document.querySelector(".profile-photo-frame");
+const profileLikeButton = document.querySelector(".profile-like");
+const profileLikeCount = document.querySelector(".profile-like-number");
+
+if (profilePhotoFrame && profileLikeButton && profileLikeCount) {
+  const likePath = profileLikeButton.querySelector("path");
+  const likeStorageKey = "desibuilds-profile-liked";
+  const heartPath =
+    "M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z";
+  const baseLikeCount = 1248;
+  const canAnimateProfileLike =
+    typeof Element.prototype.animate === "function" &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let isLiked = false;
+  let lastPhotoTap = null;
+
+  try {
+    isLiked = window.localStorage.getItem(likeStorageKey) === "true";
+  } catch (error) {
+    console.error("The saved profile like could not be loaded.", error);
+  }
+
+  const displayLikeCount = (liked, animateChange = true) => {
+    const previous = profileLikeCount.firstElementChild;
+    const next = document.createElement("span");
+    const count = (baseLikeCount + (liked ? 1 : 0)).toLocaleString("en-US");
+    next.textContent = count;
+
+    if (!animateChange || !canAnimateProfileLike) {
+      profileLikeCount.replaceChildren(next);
+      return;
+    }
+
+    profileLikeCount.append(next);
+    const direction = liked ? 1 : -1;
+    const exitAnimation = previous.animate(
+      [
+        { transform: "translateY(0)", opacity: 1, filter: "blur(0)" },
+        {
+          transform: `translateY(${-10 * direction}px)`,
+          opacity: 0,
+          filter: "blur(4px)",
+        },
+      ],
+      { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+    exitAnimation.onfinish = () => previous.remove();
+    next.animate(
+      [
+        {
+          transform: `translateY(${10 * direction}px)`,
+          opacity: 0,
+          filter: "blur(4px)",
+        },
+        { transform: "translateY(0)", opacity: 1, filter: "blur(0)" },
+      ],
+      { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+  };
+
+  const setProfileLiked = (liked, animateChange = true) => {
+    if (liked === isLiked) {
+      return;
+    }
+
+    isLiked = liked;
+    profileLikeButton.setAttribute("aria-pressed", String(liked));
+    profileLikeButton.setAttribute(
+      "aria-label",
+      liked ? "Unlike Matt's photo" : "Like Matt's photo",
+    );
+    displayLikeCount(liked, animateChange);
+
+    if (likePath) {
+      likePath.style.fill = liked ? "#ff3b5c" : "transparent";
+      likePath.style.stroke = liked ? "#ff3b5c" : "currentColor";
+    }
+
+    if (canAnimateProfileLike && animateChange) {
+      profileLikeButton.animate(
+        [{ transform: "scale(1)" }, { transform: "scale(1.3)" }, { transform: "scale(1)" }],
+        { duration: 360, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" },
+      );
+    }
+
+    try {
+      window.localStorage.setItem(likeStorageKey, String(liked));
+    } catch (error) {
+      console.error("The profile like could not be saved.", error);
+    }
+  };
+
+  const burstHeart = (x, y) => {
+    const burst = document.createElement("div");
+    burst.className = "profile-like-burst";
+    burst.setAttribute("aria-hidden", "true");
+    burst.style.left = `${x}px`;
+    burst.style.top = `${y}px`;
+
+    const heart = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    heart.classList.add("profile-burst-heart");
+    heart.setAttribute("viewBox", "0 0 24 24");
+    heart.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "path",
+    );
+    path.setAttribute("d", heartPath);
+    path.setAttribute("fill", "#ffffff");
+    heart.append(path);
+    burst.append(heart);
+    profilePhotoFrame.append(burst);
+
+    if (canAnimateProfileLike) {
+      for (let index = 0; index < 8; index += 1) {
+        const angle = (index / 8) * Math.PI * 2 - Math.PI / 2;
+        const particle = document.createElement("span");
+        particle.className = "profile-burst-particle";
+        burst.append(particle);
+        particle.animate(
+          [
+            { transform: "translate(0, 0) scale(1)", opacity: 1 },
+            {
+              transform: `translate(${Math.cos(angle) * 54}px, ${Math.sin(angle) * 54}px) scale(0)`,
+              opacity: 0,
+            },
+          ],
+          { duration: 600, delay: 60, easing: "cubic-bezier(0.2, 0, 0, 1)" },
+        );
+      }
+
+      heart.animate(
+        [
+          { transform: "scale(0) rotate(0deg)", opacity: 0 },
+          {
+            transform: `scale(1) rotate(${Math.random() * 30 - 15}deg)`,
+            opacity: 1,
+            offset: 0.65,
+          },
+          { transform: "scale(0.8)", opacity: 0 },
+        ],
+        { duration: 900, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" },
+      );
+    } else {
+      burst.classList.add("is-static");
+    }
+
+    window.setTimeout(() => burst.remove(), canAnimateProfileLike ? 950 : 500);
+  };
+
+  profilePhotoFrame.addEventListener("pointerup", (event) => {
+    if (!event.isPrimary || (event.pointerType !== "touch" && event.button !== 0)) {
+      return;
+    }
+
+    const rect = profilePhotoFrame.getBoundingClientRect();
+    const now = performance.now();
+    const tap = { x: event.clientX, y: event.clientY, time: now };
+    const isDoubleTap =
+      lastPhotoTap &&
+      now - lastPhotoTap.time < 350 &&
+      Math.hypot(tap.x - lastPhotoTap.x, tap.y - lastPhotoTap.y) < 40;
+
+    if (!isDoubleTap) {
+      lastPhotoTap = tap;
+      return;
+    }
+
+    lastPhotoTap = null;
+    burstHeart(event.clientX - rect.left, event.clientY - rect.top);
+    setProfileLiked(true);
+  });
+
+  profileLikeButton.addEventListener("click", () => {
+    setProfileLiked(!isLiked);
+  });
+
+  if (isLiked) {
+    profileLikeButton.setAttribute("aria-pressed", "true");
+    profileLikeButton.setAttribute("aria-label", "Unlike Matt's photo");
+    if (likePath) {
+      likePath.style.fill = "#ff3b5c";
+      likePath.style.stroke = "#ff3b5c";
+    }
+    displayLikeCount(true, false);
+  }
 }
 
 const cursorCanvas = document.querySelector(".cursor-trail");
